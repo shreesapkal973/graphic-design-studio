@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    Graphic Design Studio – Premium Single-Page Responsive HTML Website
+    Assets:
+      assets/logo.png    (Upload your own logo here to replace the placeholder)
+      assets/favicon.png (Will be auto-generated simple favicon or your own)
+    On export/build:
+      1. Use provided JS helper (see end of the file) to save base64 logo/favicon to assets/
+      2. If upload is not possible, base64 images will be used inline.
+      3. Adjust <link rel="icon"> and <img src="..."> to match your deployment (relative to HTML).
+    -------
+    You can switch the placeholder out in /assets/logo.png and /assets/favicon.png.
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Graphic Design Studio – Creative Branding, Posters, Social Media, and More</title>
+  <meta name="description" content="Creative Graphic Design Studio: logos, business cards, social media, posters, brochures, packaging, weddings, business growth & branding! Best quality, rapid delivery, trusted design partner.">
+  <meta name="keywords" content="graphic design, logo, business card, poster, branding, brochure, wedding, product promotion, social media, packaging, agency, creative, digital studio, design studio">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Graphic Design Studio – Premium Creative Design Solutions">
+  <meta property="og:description" content="Creative Studio: Logo, Business Cards, Social, Posters, Branding, Wedding, Growth & more. Contact us for professional design.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:type" content="website">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Graphic Design Studio – Full Branding Solutions">
+  <meta name="twitter:description" content="Posters | Brochures | Social | Logos | Premium Design">
+  <meta name="twitter:image" content="assets/logo.png">
+  <!-- Favicon: Use assets/favicon.png. If not present, JS/code falls back to placeholder -->
+  <link rel="icon" type="image/png" href="assets/favicon.png" id="favicon-link">
+  <style>
+    :root {
+      --primary: linear-gradient(135deg, #2038fe 0%, #b335f6 35%, #ff55a8 100%);
+      --primary-solid: #604efc;
+      --accent: #faf7fd;
+      --rounded: 1.4rem;
+      --text: #222631;
+      --text-light: #656981;
+      --card-bg: rgba(248, 248, 255, 0.95);
+      --shadow: 0 4px 18px rgba(60, 25, 135, 0.07);
+      --spacing: 40px;
+      --max-width: 1100px;
+      --transition: 0.27s cubic-bezier(.55,.29,.67,.98);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+      background: var(--accent);
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      color: var(--text);
+      background: var(--accent);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    * { box-sizing: border-box; }
+
+    /* Sticky Navbar */
+    nav#navbar {
+      position: sticky; top: 0; z-index: 1005;
+      background: white;
+      box-shadow: 0 2px 24px -8px #bbb2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.3rem 1.5rem;
+      transition: background 0.2s;
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    nav .nav-left { display: flex; align-items: center; gap: 0.9rem; }
+    nav #logo-img { height: 43px; width: 43px; border-radius: 0.9rem; object-fit: cover; background: #ede6fa; }
+    nav .site-title { font-weight: 800; font-size: 1.3em; letter-spacing: .05em; color: #5522b4; }
+    nav .nav-links {
+      display: flex;
+      gap: 1.2em;
+      font-size: 1.04em;
+    }
+    nav .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.3em 0.75em;
+      border-radius: 18px;
+      transition: background var(--transition), color var(--transition);
+      position: relative;
+      z-index: 1;
+    }
+    nav .nav-links a.active, nav .nav-links a:hover {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px -6px #8a2be233;
+      font-weight: 700;
+    }
+    /* Hamburger (Mobile) */
+    #hamburger { display: none; background: none; }
+    #hamburger span, #hamburger span:after, #hamburger span:before {
+      display: block; width: 25px; height: 3px; background: #5645e2; margin: 4.2px 0; border-radius: 3.5px;
+      transition: 0.33s;
+    }
+    #hamburger[aria-expanded="true"] span { background: transparent;}
+    #hamburger[aria-expanded="true"] span:before {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #hamburger[aria-expanded="true"] span:after {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #hamburger span:before, #hamburger span:after { content: ""; position: absolute; }
+    #hamburger span:before { transform: translateY(-7px); }
+    #hamburger span:after  { transform: translateY(7px); }
+    @media (max-width: 850px) {
+      nav .nav-links { 
+        position: fixed;
+        top: 67px; right: 20px;
+        flex-direction: column;
+        background: #fff;
+        border-radius: var(--rounded);
+        box-shadow: 0 4px 34px rgba(58,33,128,0.14);
+        z-index: 1010;
+        display: none;
+        padding: 1.3em 1.7em 1.3em 1em;
+        min-width: 180px;
+      }
+      nav .nav-links.show { display: flex; }
+      #hamburger { display: block; border: none; width: 32px; height: 32px; position: relative; }
+    }
+    /* Hero */
+    .hero {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: 5.3vw 0 3vw 0;
+      min-height: 450px;
+      text-align: left;
+      display: flex; flex-direction: column; align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 7px 48px -18px #783feb1a;
+      animation: fadeInHero 1.5s cubic-bezier(.5,.05,.1,1) 0.19s forwards;
+      opacity: 0;
+    }
+    @keyframes fadeInHero {
+      from { opacity: 0; transform: translateY(48px);}
+      to   { opacity: 1; transform: none;}
+    }
+    .hero .headline {
+      font-size: clamp(2.3rem,6vw,3.7rem);
+      font-weight: 800;
+      margin-top: 12px;
+      line-height: 1.09;
+      letter-spacing: 0.01em;
+      text-shadow: 0 3px 12px #13217622;
+    }
+    .hero .subheadline {
+      font-size: 1.3rem;
+      margin: 18px 0 27px 0;
+      color: #f7e0fb;
+      text-shadow: 0 2px 8px #52338617;
+      max-width: 480px;
+      font-weight: 400;
+      opacity: 0.88;
+    }
+    .hero .cta-btn {
+      display: inline-block;
+      padding: 0.8em 2.2em;
+      font-size: 1.14em;
+      font-weight: 700;
+      border-radius: 2.3em;
+      background: linear-gradient(92deg,#fff 15%,#eedbfc 100%);
+      color: #5b19d5;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2.5px 18px -10px #3d23e177;
+      transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+      margin-top: 0.4em;
+      text-decoration: none;
+    }
+    .hero .cta-btn:hover {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 6px 32px -5px #7c47e277;
+      border: none;
+    }
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 27px;
+      right: 30px;
+      z-index: 1021;
+      background: #25D366;
+      width: 57px; height: 57px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 18px -5px #25d36668;
+      cursor: pointer;
+      animation: floatIn 1s 1.6s backwards;
+      transition: box-shadow .2s;
+    }
+    .floating-whatsapp:hover { box-shadow: 0 8px 32px -9px #229d4e76; }
+    .floating-whatsapp svg { width: 30px; height: 30px; }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(44px) scale(.62);}
+      to   { opacity: 1; transform: none; }
+    }
+
+    .container {
+      max-width: var(--max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 calc(var(--spacing) * 0.5);
+    }
+    /* Section head */
+    .section-head {
+      font-size: 1.8rem; font-weight:800;
+      color: #542dc7;
+      padding-top: 1.5em;
+      margin-bottom: .05em;
+    }
+    .section-desc {
+      color: var(--text-light);
+      font-size: 1.07em;
+      margin-bottom: 1.3em;
+      max-width: 600px;
+    }
+    section { margin: 0 auto 3.5em auto; }
+    /* About Section */
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1.3em;
+      margin: 2.6em 0;
+    }
+    .about-card {
+      background: var(--card-bg);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow);
+      padding: 2.1em 1.5em 1.4em 1.5em;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+      transition: box-shadow var(--transition), transform var(--transition);
+      min-height: 190px;
+    }
+    .about-card:hover {
+      box-shadow: 0 8px 23px -8px #ad40ee1a;
+      transform: translateY(-5px) scale(1.022);
+    }
+    .about-icon {
+      margin-bottom: 1.1em;
+      font-size: 2em;
+      color: #7550ef;
+      display: flex; align-items:center; justify-content:center;
+    }
+    .about-card-title { font-weight: 700; font-size: 1.08em; margin-bottom: .38em;}
+    .about-card-desc  { color: var(--text-light); font-size: .99em;}
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1.4em;
+      margin: 2.4em 0;
+    }
+    .service-card {
+      position: relative;
+      background: var(--card-bg);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow);
+      padding: 2.1em 1.5em 1.6em 1.5em;
+      min-height: 195px;
+      transition: box-shadow var(--transition), transform var(--transition);
+      display: flex; flex-direction: column; align-items: flex-start;
+      overflow: hidden;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 32px -10px #cd2cee27;
+      transform: translateY(-7px) scale(1.025) rotate(-.2deg);
+    }
+    .service-icon {
+      margin-bottom: 1.2em;
+      font-size: 2.1em;
+      background: linear-gradient(85deg,#b85afd 12%,#34c6fa 88%);
+      color: #fff;
+      width: 2.5em;
+      height: 2.5em;
+      border-radius: 1.5em;
+      display: flex; align-items:center; justify-content:center;
+      box-shadow: 0 2px 8px -3px #a86ef272;
+    }
+    .service-title { font-weight: 700; font-size: 1.11em; margin-bottom: .4em;}
+    .service-desc  { color: var(--text-light); font-size: 0.98em;}
+    .service-pricing { margin-top: 1em; color: #bb56ee; font-size: 0.99em; }
+    /* Pricing Table/Block */
+    .pricing-block {
+      margin: 2.6em 0 0 0;
+      background: var(--card-bg);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow);
+      padding: 1.9em 1em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .pricing-block h4 {
+      font-size: 1.25em;
+      font-weight: 700;
+      color: #542dc7;
+      margin-bottom: 0.7em;
+      margin-top: 0;
+    }
+    .pricing-table {
+      width: 100%;
+      max-width: 780px;
+      border-radius: 1em;
+      font-size: 1em;
+      background: transparent;
+      border-collapse: collapse;
+      overflow-x: auto;
+    }
+    .pricing-table td {
+      padding: 0.56em 0.7em;
+      border-bottom: 1px solid #f5eafe;
+      color: var(--text-light);
+    }
+    .pricing-table th {
+      color: #8842d2;
+      font-weight: 700;
+      background: #f7f2fe;
+      border-radius: .7em .7em 0 0;
+      padding: 0.61em 0.7em;
+      border-bottom: 2px solid #ebe2fc;
+      font-size:1.02em;
+    }
+    .pack-prices {
+      display: flex;
+      flex-direction: column;
+      gap: .42em;
+      margin-top: 1.1em;
+      font-size: 1.03em;
+      align-items:left;
+      width: 100%;
+    }
+    .pack-card {
+      background: #faeffc;
+      color: #7721c1;
+      border-radius: 1.1em;
+      margin-bottom: .3em;
+      padding: 0.85em 1.1em;
+      box-shadow: 0 4px 22px -12px #bb5df115;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5em;
+    }
+    /* Contact Form Section */
+    .contact-block {
+      margin: 2.1em auto 0 auto;
+      max-width: 730px;
+      background: var(--card-bg);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow);
+      padding: 1.7em 2em;
+      display: grid;
+      grid-template-columns: 1fr minmax(165px, 280px);
+      gap: 2.6em;
+      align-items: flex-start;
+      position: relative;
+    }
+    @media (max-width: 729px) {
+      .contact-block {
+        grid-template-columns: 1fr;
+        gap: 2.3em 0;
+        padding: 1.1em 0.7em;
+      }
+    }
+    .contact-form {
+      display: flex; flex-direction: column; gap: 1.03em; width: 100%;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 0.67em 0.86em;
+      border-radius: 0.75em;
+      border: 1.2px solid #dfdaf7;
+      font-size: 1em;
+      background: #fafafe;
+      outline: none;
+      color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      box-shadow: none;
+      resize: none;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color: #b45af4;
+      box-shadow: 0 3px 17px -12px #b35cf3;
+      background: #f5f0fe;
+    }
+    .contact-form button {
+      padding: 0.75em 1.6em;
+      border-radius: 2em;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 1.07em;
+      box-shadow: 0 2.1px 19px -10px #a025e195;
+      transition: background var(--transition), box-shadow var(--transition);
+      align-self: flex-start;
+      margin-top: .27em;
+    }
+    .contact-form button:hover {
+      background: linear-gradient(96deg,#b335f6 40%,#2038fe 90%);
+      box-shadow: 0 8px 26px -6px #552ff175;
+    }
+    .contact-info {
+      padding: 0.5em 0 0 1em;
+      display: flex; flex-direction: column; gap: .91em;
+      font-size: 0.99em;
+      color: var(--text-light);
+    }
+    .contact-info strong {
+      color: #542dc7;
+      font-weight: 700;
+      font-size: 1.1em;
+    }
+    .contact-info .ci-row {
+      margin-bottom: 0.5em;
+      display: flex;
+      align-items: start;
+      gap: 0.77em;
+    }
+    .contact-info .ci-row svg {
+      color: #b335f6; 
+      margin-top: 2px; 
+    }
+    .contact-socials { margin-top:.5em; display: flex; gap:0.9em; }
+    .contact-socials a { color: #542dc7; opacity:.89; font-size: 1.3em; border-radius:50%;transition:background .17s;}
+    .contact-socials a:hover { opacity:1; background:#f1e4fc; }
+    .map-placeholder {
+      margin-top: 1.5em;
+      width: 100%; min-height: 150px; max-height: 170px;
+      background: #efeafd;
+      border-radius: 1.2em;
+      border: 1.5px solid #eadefd;
+      box-shadow: 0 4px 16px -9px #7605cf13;
+      text-align: center; display: flex; align-items: center; justify-content: center;
+      color: #9a7ad1a8; font-size: 1.04em;
+    }
+    /* Footer */
+    footer {
+      background: linear-gradient(136deg, #ede0ff 0%, #f7f5fc 80%, #fefefe 100%);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      padding: 2.5em 0 1.3em 0;
+      margin-top: 3.6em;
+      box-shadow: 0 -4px 28px -13px #dc8afd18;
+      color: #5645e2;
+      font-size: 0.99em;
+    }
+    .footer-content {
+      display: flex; flex-wrap: wrap;
+      gap: 3.8em 2.7em;
+      justify-content: space-between;
+      align-items: flex-start;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1em;
+    }
+    .footer-col { flex: 1 1 160px; min-width: 140px; }
+    .footer-logo-title { font-size: 1.18em; font-weight: 700; margin-bottom:.77em; color:#6637bd;}
+    .footer-links, .footer-quick { display:flex; flex-direction:column; gap:.81em;}
+    .footer-links a, .footer-quick a {
+      color: #803bca;
+      opacity:.85;
+      text-decoration: none;
+      transition: color var(--transition), opacity var(--transition);
+    }
+    .footer-links a:hover, .footer-quick a:hover { color: #000; opacity: 1; }
+    .footer-socials { margin-top:0.8em; display: flex; gap:0.9em; }
+    .footer-socials a { color: #9e3ef1; font-size: 1.22em; transition:color .16s;}
+    .footer-socials a:hover { color:#6637bd;}
+    .footer-bottom {
+      margin-top: 1.75em;
+      text-align: center;
+      font-size: .96em;
+      color: #603cea;
+    }
+    /* Back-to-Top Button */
+    #back-to-top {
+      position: fixed;
+      right: 23px;
+      bottom: 97px;
+      background: var(--primary);
+      color: #fff;
+      width: 2.7em;
+      height: 2.7em;
+      border-radius: 50%;
+      box-shadow: 0 3px 16px -6px #6b27c255;
+      border: none;
+      z-index: 1015;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.35em;
+      cursor: pointer;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    #back-to-top:hover {
+      background: linear-gradient(141deg,#a436f5 45%,#2038fe 100%);
+      box-shadow: 0 8px 26px -8px #ad2aee61;
+    }
+    /* Fade/scroll animation (sections/cards) */
+    .fadein { opacity: 0; transform: translateY(42px); transition: opacity .8s cubic-bezier(.35,.52,.21,.9), transform 1.1s cubic-bezier(.21,.6,.13,1); }
+    .fadein.visible { opacity: 1; transform: none;}
+    /* Responsive tweaks */
+    @media (max-width:650px){
+      .hero { padding: 7vw 0 3vw 0;}
+      .container { padding: 0 0.6em; }
+      .section-head { font-size:1.36em;}
+      nav#navbar { padding: 0.29em 0.8em;}
+    }
+    @media (max-width:480px){
+      .services-grid { grid-template-columns:1fr;}
+      .about-cards { grid-template-columns:1fr;}
+      .hero .headline { font-size: 2.1rem;}
+      .pricing-block { padding:1.4em .5em;}
+      .footer-content { gap:2.2em 1.1em;}
+      .footer-col { min-width:100px; }
+      .contact-block { padding:0.7em; }
+      .map-placeholder { font-size:0.93em;}
+    }
+    /* Lazy loaded images */
+    [loading="lazy"] { filter:blur(6px); transition:filter .77s;}
+    [loading="lazy"].loaded { filter:none; }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-left">
+      <!-- LOGO: Points to assets/logo.png if present, else base64 -->
+      <img id="logo-img" src="assets/logo.png" alt="Graphic Design Studio Logo" width="43" height="43" loading="lazy">
+      <span class="site-title">Graphic Design Studio</span>
+    </div>
+    <button id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <div class="nav-links" id="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home" tabindex="-1">
+      <div class="container">
+        <div style="margin-top:3.2em;">
+          <div class="headline">Graphic Design Studio</div>
+          <div class="subheadline">
+            Premium creative solutions for <b>branding, social media, business, promotions & events</b>.<br>
+            Elevate your presence with stunning visuals and professional designs — affordable excellence!
+          </div>
+          <a href="#contact" class="cta-btn">Contact Us</a>
+        </div>
+      </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" tabindex="-1">
+      <div class="container">
+        <div class="section-head fadein">Why Choose Us?</div>
+        <div class="section-desc fadein">
+          <b>Experience, value, creativity, reliability</b>—we deliver standout designs for every need.<br>
+          Unlock your brand’s full potential: <em>fast, friendly, premium-quality graphic design at your fingertips</em>.
+        </div>
+        <div class="about-cards">
+          <div class="about-card fadein">
+            <div class="about-icon">
+              <!-- palette icon -->
+              <svg fill="none" height="1em" width="1em" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14.5" stroke="#bb56ee" stroke-width="2"/><circle cx="11" cy="12" r="1.7" fill="#7f68f7"/><circle cx="23" cy="12" r="1.7" fill="#3bcefa"/><circle cx="13" cy="22" r="1.7" fill="#ff47ae"/><circle cx="21" cy="22" r="1.7" fill="#ffd56a"/></svg>
+            </div>
+            <div class="about-card-title">Creative & Unique</div>
+            <div class="about-card-desc">Every project is custom‑built &amp; tailored to <b>your story</b> and <b>business goals</b>.</div>
+          </div>
+          <div class="about-card fadein">
+            <div class="about-icon">
+              <!-- rocket/fast icon -->
+              <svg fill="none" height="1em" width="1em" viewBox="0 0 28 28"><path d="M5 23l16-8-8 16-8-8z" fill="#ff55a8"/><path d="M14 26V2" stroke="#bb56ee" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="16" r="2" fill="#7f68f7"/></svg>
+            </div>
+            <div class="about-card-title">Fast & Reliable</div>
+            <div class="about-card-desc">Get your designs <b>quickly</b> without sacrificing<br>quality or service.</div>
+          </div>
+          <div class="about-card fadein">
+            <div class="about-icon">
+              <!-- coin/value icon -->
+              <svg fill="none" height="1em" width="1em" viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="12" ry="11.3" fill="#fff" stroke="#bb56ee" stroke-width="2"/><ellipse cx="15" cy="15" rx="7" ry="6.5" fill="#f5eafd"/><text x="15" y="19" text-anchor="middle" font-size="9" fill="#bb56ee" font-family="Arial" font-weight="bold">₹</text></svg>
+            </div>
+            <div class="about-card-title">Affordable Pricing</div>
+            <div class="about-card-desc">Premium designs at unmatched prices — <br>no hidden charges!</div>
+          </div>
+          <div class="about-card fadein">
+            <div class="about-icon">
+              <!-- handshake/trust icon -->
+              <svg fill="none" height="1em" width="1em" viewBox="0 0 32 32"><rect x="7.5" y="9" width="17" height="9" rx="4" fill="#f5eafd" stroke="#bb56ee" stroke-width="2"/><rect x="9" y="10" width="6" height="6" rx="3" fill="#fff" stroke="#b335f6"/><rect x="17" y="10" width="6" height="6" rx="3" fill="#fff" stroke="#b335f6"/></svg>
+            </div>
+            <div class="about-card-title">Trusted Partner</div>
+            <div class="about-card-desc"><b>100% satisfaction</b> with reliable service for individuals, businesses, and events.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Services Section -->
+    <section id="services" tabindex="-1">
+      <div class="container">
+        <div class="section-head fadein">Design Services</div>
+        <div class="section-desc fadein">
+          One-stop-shop for all your <b>creative needs</b>—specializing in digital &amp; print designs.<br>
+        </div>
+        <div class="services-grid">
+          <div class="service-card fadein">
+            <div class="service-icon"><svg viewBox="0 0 20 20" width="1em" height="1em" fill="currentColor"><circle cx="10" cy="10" r="8" fill="#fff"/><path d="M10 3l2.94 5.95L19 9.92l-4.5 4.38L15.89 17 10 14.21 4.11 17l1.4-2.7L1 9.92l6.06-.97z" fill="#b335f6"/></svg></div>
+            <div class="service-title">Logo Design</div>
+            <div class="service-desc">Distinct brand marks for instant recognition. Unlimited concepts & revisions.</div>
+            <div class="service-pricing">₹499–999 (Basic), ₹1,499–2,999 (Premium)</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg height="1em" width="1em" viewBox="0 0 32 32" fill="currentColor"><rect x="5" y="8" width="22" height="16" rx="3" fill="#ff47ae"/><rect x="7" y="10" width="18" height="12" rx="2" fill="#f3eafd"/></svg></div>
+            <div class="service-title">Business Cards</div>
+            <div class="service-desc">Custom single/double‑side cards, sleek, professional, &amp; print‑ready.</div>
+            <div class="service-pricing">₹149–299 (Single), ₹249–499 (Double)</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="4" width="20" height="16" rx="3" fill="#7f68f7"/><rect x="6" y="7" width="12" height="4" rx=".9" fill="#fff"/></svg></div>
+            <div class="service-title">Posters, Banners &amp; Flex</div>
+            <div class="service-desc">Eye‑catching event, promo, and flex designs for physical &amp; digital.</div>
+            <div class="service-pricing">₹299–599 (Standard), ₹699–1,299 (Premium)</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="14" height="18" rx="2" fill="#ffd56a"/><rect x="8" y="6" width="8" height="6" rx="1" fill="#fff"/></svg></div>
+            <div class="service-title">Brochures &amp; Pamphlets</div>
+            <div class="service-desc">Premium single, double, or tri‑fold brochures—elegant, compact &amp; smart layout.</div>
+            <div class="service-pricing">₹399–699 (Single), ₹799–1,499 (Tri-fold)</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon">
+              <svg width="1em" height="1em" viewBox="0 0 28 28" fill="currentColor"><circle cx="14" cy="14" r="13" fill="#3bcefa"/><rect x="8" y="10" width="12" height="8" rx="2" fill="#fff"/><rect x="10" y="12" width="8" height="1.5" rx=".7" fill="#b335f6"/></svg>
+            </div>
+            <div class="service-title">Social Media Posts</div>
+            <div class="service-desc">Viral, trendy, &amp; engaging template/post design for Instagram, FB, YT, WhatsApp &amp; more.</div>
+            <div class="service-pricing">₹150–300 (Single), 12 for ₹1,499–2,499, 20 for ₹2,499–3,499</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="6" width="16" height="8" rx="1.5" fill="#ff47ae"/><circle cx="8.5" cy="10" r="1.7" fill="#fff"/></svg></div>
+            <div class="service-title">Product Promotions</div>
+            <div class="service-desc">Launch, sale, retail, festival, or e‑Commerce post/promo packs that boost sales.</div>
+            <div class="service-pricing">₹199–399 (Single), 5 pack ₹799–1,299</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="14" height="16" rx="3" fill="#ffd56a"/><rect x="8" y="8" width="8" height="6" rx="1" fill="#fff"/></svg></div>
+            <div class="service-title">Packaging &amp; Labels</div>
+            <div class="service-desc">Custom labels, pouches, jars, wraps and box branding, ready for print.</div>
+            <div class="service-pricing">Contact for Quote</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="15" rx="8" ry="2.7" fill="#f3eafd"/><rect x="8" y="2" width="8" height="10" rx="2" fill="#ff47ae"/><ellipse cx="12" cy="3" rx="2" ry="1.3" fill="#fff"/></svg></div>
+            <div class="service-title">Wedding / Birthday Posters</div>
+            <div class="service-desc">Custom poster/invite/banners for events — unique, stunning, and personal.</div>
+            <div class="service-pricing">₹299–499 (Normal), ₹599–999 (Premium)</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg width="1em" height="1em" viewBox="0 0 28 28" fill="currentColor"><rect x="7" y="7" width="14" height="14" rx="4" fill="#7f68f7"/><rect x="10.2" y="10.7" width="7.6" height="1.7" rx=".8" fill="#fff"/></svg></div>
+            <div class="service-title">Brand Growth Posters</div>
+            <div class="service-desc">Fresh, premium graphics for business expansion, launches, marketing & milestones.</div>
+            <div class="service-pricing">Contact for Quote</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg height="1em" width="1em" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="2" fill="#ffd56a"/><rect x="7" y="10" width="10" height="2" rx="1" fill="#fff"/></svg></div>
+            <div class="service-title">Ads / Promotions</div>
+            <div class="service-desc">Marketing ad creatives—festivals, sales, performance, events, digital, or print.</div>
+            <div class="service-pricing">Contact for Quote</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg height="1em" width="1em" viewBox="0 0 25 25" fill="currentColor"><rect x="4" y="6" width="17" height="13" rx="3" fill="#3bcefa"/><circle cx="12.5" cy="12.5" r="3.2" fill="#fff"/></svg></div>
+            <div class="service-title">Thumbnails</div>
+            <div class="service-desc">Clickable, eye-catching YouTube, FB &amp; Shorts thumbnails for max engagement.</div>
+            <div class="service-pricing">Contact for Quote</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg viewBox="0 0 28 28" height="1em" width="1em" fill="currentColor"><rect x="6" y="8" width="16" height="10" rx="2" fill="#ff47ae"/><rect x="8" y="10" width="12" height="6" rx="1.5" fill="#fff"/></svg></div>
+            <div class="service-title">Visiting Cards</div>
+            <div class="service-desc">Elegant cards for individuals, doctors, businesses, offices—digital &amp; printed.</div>
+            <div class="service-pricing">Contact for Quote</div>
+          </div>
+          <div class="service-card fadein">
+            <div class="service-icon"><svg height="1em" width="1em" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="5" width="16" height="14" rx="3" fill="#7f68f7"/><rect x="7" y="8" width="10" height="7" rx="1.7" fill="#fff"/></svg></div>
+            <div class="service-title">Company Profile / PPT</div>
+            <div class="service-desc">Beautiful deck/PDF slides—company profiles, pitch decks, and business presentations.</div>
+            <div class="service-pricing">Contact for Quote</div>
+          </div>
+        </div>
+        <!-- Pricing Table/Block -->
+        <div class="pricing-block fadein">
+          <h4>Design Pricing</h4>
+          <table class="pricing-table">
+            <tr><th>Service</th><th>Basic/Single</th><th>Premium/Pack</th></tr>
+            <tr><td>Logo</td><td>₹499–999</td><td>₹1,499–2,999</td></tr>
+            <tr><td>Social Posts</td><td>₹150–300/post</td><td>12 – ₹1,499–2,499<br>20 – ₹2,499–3,499</td></tr>
+            <tr><td>Posters/Ads</td><td>₹299–599</td><td>₹699–1,299</td></tr>
+            <tr><td>Business Card</td><td>₹149–299 (Single)</td><td>₹249–499 (Double)</td></tr>
+            <tr><td>Pamphlet/Brochure</td><td>₹399–699 (Single)</td><td>₹799–1,499 (Tri-fold)</td></tr>
+            <tr><td>Birthday/Wedding</td><td>₹299–499</td><td>₹599–999</td></tr>
+            <tr><td>Product Promotions</td><td>₹199–399</td><td>5 Posts ₹799–1,299</td></tr>
+          </table>
+          <div class="pack-prices">
+            <div class="pack-card">
+              Branding Starter <span>₹2,999</span>
+            </div>
+            <div class="pack-card" style="font-size:.99em;">
+              <span style="font-weight:400;">
+                <b>Includes:</b> Logo, Business Card, Social DP + Banner, 3 Posts
+              </span>
+            </div>
+            <div class="pack-card">
+              Business Growth <span>₹4,999</span>
+            </div>
+            <div class="pack-card" style="font-size:.99em;">
+              <span style="font-weight:400;">
+                <b>Includes:</b> 10 Posts, 2 Posters, Product Promotion pack, WhatsApp Marketing Poster
+              </span>
+            </div>
+          </div>
+          <div style="font-size:0.97em;margin-top:.7em;color:#7c6ba9;">
+            <b>All prices are inclusive of creative concept, edits, and rapid delivery.<br>No hidden costs. Custom requirements? <a href="#contact" style="color:#5522b4;">Contact us!</a></b>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" tabindex="-1">
+      <div class="container">
+        <div class="section-head fadein">Contact Us</div>
+        <div class="section-desc fadein">
+          Let’s get started on your dream design! Reach us by phone, email, or message — we reply fast.
+        </div>
+        <div class="contact-block">
+          <form class="contact-form" id="contact-form" autocomplete="on" novalidate>
+            <input type="text" id="name" name="name" placeholder="Your Name" required autocomplete="name">
+            <input type="email" id="email" name="email" placeholder="Your Email" required autocomplete="email">
+            <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+            <div id="formStatus" style="color:#ba3cb1;margin:10px 0 0 0;min-height:1.5em;"></div>
+          </form>
+          <div class="contact-info fadein">
+            <div class="ci-row">
+              <svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm2.5.5v13h13v-13h-13zm1.5 2.5h10v2H7v-2zm0 4h10v2H7v-2zm0 4h7v2H7v-2z" fill="#b335f6"/></svg>
+              <div><strong>Email:</strong> <a href="mailto:info@yourdesignstudio.com">info@yourdesignstudio.com</a></div>
+            </div>
+            <div class="ci-row">
+              <svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M17 15.25v2.25A1.5 1.5 0 0 1 15.5 19h-7A1.5 1.5 0 0 1 7 17.5v-11A1.5 1.5 0 0 1 8.5 5h7A1.5 1.5 0 0 1 17 6.5v2.25M10 11l2.25-2.25m0 0L14.5 11m-2.25-2.25V17" stroke="#b335f6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <div><strong>Phone:</strong> <a href="tel:+919900112233">+91 9900 112233</a></div>
+            </div>
+            <div class="ci-row">
+              <svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M18.49 12.64A7.92 7.92 0 0 1 12 14.5a7.92 7.92 0 0 1-6.49-1.86" stroke="#b335f6" stroke-width="1.2" fill="none"/><circle cx="12" cy="12" r="9" stroke="#b335f6" stroke-width="1.2" fill="none"/><circle cx="12" cy="10" r="3" stroke="#b335f6" stroke-width="1.2" fill="none"/></svg>
+              <div><strong>Address:</strong> 123 Creative Avenue, Bengaluru, India</div>
+            </div>
+            <div class="contact-socials">
+              <a href="https://instagram.com/" title="Instagram" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 32 32" width="1em" height="1em"><circle cx="16" cy="16" r="13.5" fill="#fff" stroke="#b335f6" stroke-width="2"/><rect x="9" y="9" width="14" height="14" rx="6" fill="#f5eafd"/><circle cx="16" cy="16" r="4" fill="#b335f6"/><circle cx="22" cy="10" r="1" fill="#b335f6"/></svg>
+              </a>
+              <a href="https://facebook.com/" title="Facebook" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 32 32" width="1em" height="1em"><circle cx="16" cy="16" r="13.5" fill="#fff" stroke="#b335f6" stroke-width="2"/><path d="M17.5 26V16H20l.5-4h-3V9.5A1.5 1.5 0 0 1 19 8h1V4h-3c-2.5 0-4 1.5-4 4v4H8v4h2v10h4v-9h2l.5-4H16" fill="#b335f6"/></svg>
+              </a>
+              <a href="https://wa.me/919900112233" title="WhatsApp" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <svg width="1em" height="1em" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#25D366"/><path d="M10.7 12a5 5 0 018.6 4.6l2 5.3-5.6-2A5 5 0 0110.7 12z" fill="#fff"/><path d="M16 26c-5.5 0-10-4.5-10-10S10.5 6 16 6s10 4.5 10 10-4.5 10-10 10zm0-18c-4.4 0-8 3.6-8 8 0 1.4.4 2.7 1 3.9l-1.1 3.1 3.1-1.1C11.3 22.6 13.6 22 16 22c4.4 0 8-3.6 8-8 0-4.4-3.6-8-8-8z" fill="#fff"/></svg>
+              </a>
+              <a href="https://youtube.com/" title="YouTube" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg width="1em" height="1em" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ff4747"/><polygon points="13,11 22,16 13,21" fill="#fff"/></svg>
+              </a>
+            </div>
+            <div class="map-placeholder" aria-label="Google Map Placeholder">
+              Google&nbsp;Map&nbsp;(Location) &mdash;
+              <span style="color:#ac88ea;font-size:.93em;">Add your map embed here or on deployment (privacy-friendly).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="footer-logo-title">
+          <img id="footer-logo" src="assets/logo.png" alt="Footer Logo" width="33" height="33" style="vertical-align:middle;border-radius:1em;background:#efeafd;padding:0.13em;margin-right:0.3em;">
+          Graphic Design Studio
+        </div>
+        <div style="color:#8563ce;font-size:.95em;padding-bottom:.8em;">
+          Dedicated to top quality design & branding for your business, events, and social growth.
+        </div>
+        <div class="footer-socials">
+          <a href="https://instagram.com/" title="Instagram" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 32 32" width="1em" height="1em"><circle cx="16" cy="16" r="13.5" fill="#fff" stroke="#b335f6" stroke-width="2"/><rect x="9" y="9" width="14" height="14" rx="6" fill="#f5eafd"/><circle cx="16" cy="16" r="4" fill="#b335f6"/><circle cx="22" cy="10" r="1" fill="#b335f6"/></svg>
+          </a>
+          <a href="https://facebook.com/" title="Facebook" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 32 32" width="1em" height="1em"><circle cx="16" cy="16" r="13.5" fill="#fff" stroke="#b335f6" stroke-width="2"/><path d="M17.5 26V16H20l.5-4h-3V9.5A1.5 1.5 0 0 1 19 8h1V4h-3c-2.5 0-4 1.5-4 4v4H8v4h2v10h4v-9h2l.5-4H16" fill="#b335f6"/></svg>
+          </a>
+          <a href="https://wa.me/919900112233" title="WhatsApp" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="1em" height="1em" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#25D366"/><path d="M10.7 12a5 5 0 018.6 4.6l2 5.3-5.6-2A5 5 0 0110.7 12z" fill="#fff"/><path d="M16 26c-5.5 0-10-4.5-10-10S10.5 6 16 6s10 4.5 10 10-4.5 10-10 10zm0-18c-4.4 0-8 3.6-8 8 0 1.4.4 2.7 1 3.9l-1.1 3.1 3.1-1.1C11.3 22.6 13.6 22 16 22c4.4 0 8-3.6 8-8 0-4.4-3.6-8-8-8z" fill="#fff"/></svg>
+          </a>
+          <a href="https://youtube.com/" title="YouTube" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="1em" height="1em" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ff4747"/><polygon points="13,11 22,16 13,21" fill="#fff"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-logo-title">Quick Links</div>
+        <div class="footer-quick">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services &amp; Pricing</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-logo-title">Contact Info</div>
+        <div class="footer-links">
+          <a href="mailto:info@yourdesignstudio.com">info@yourdesignstudio.com</a>
+          <a href="tel:+919900112233">+91 9900 112233</a>
+          <span style="color:#7c54d9;">123 Creative Avenue, Bengaluru</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="current-year"></span> Graphic Design Studio.<br>
+      All rights reserved. Design crafted with ❤️.
+      <a href="#home" id="bt-footer-top" title="Back to top" style="margin-left:.9em;font-size:1.1em;vertical-align:middle;">
+        ↑
+      </a>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top" title="Back to top">
+    ↑
+  </button>
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919900112233" class="floating-whatsapp" target="_blank" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#25D366"/><path d="M18 8.7c-5 0-9 4-9 9 0 1.6.4 3.1 1.2 4.4l-1.4 5 5.2-1.4c1.2.6 2.6.9 4 .9 5 0 9-4 9-9s-4-9-9-9zm0 16c-1.3 0-2.6-.3-3.7-.9l-.3-.2-3.1.8.8-3.1-.2-.3c-.6-1.1-1-2.4-1-3.7 0-4.1 3.3-7.5 7.5-7.5s7.5 3.3 7.5 7.5-3.4 7.5-7.5 7.5zm4.1-5.6c-.2-.1-1.2-.6-1.3-.7-.2-.1-.3-.2-.5.1-.2.2-.5.7-.6.9-.1.2-.2.2-.5.1-.2-.1-.9-.3-1.6-.9-.6-.5-.9-1-.9-1.2 0-.1 0-.2.1-.3.1-.2.2-.4.3-.5s.1-.2.2-.4c.1-.1.1-.3 0-.4-.1-.2-.5-1.3-.7-1.7-.2-.4-.3-.3-.5-.3h-.4c-.1 0-.4.1-.6.3s-.8.7-.8 1.8c0 1 .6 1.9 2 2.6.3.2 1.2.4 1.2.4.3 0 .6 0 1.1-.2.3-.1.6-.3.9-.5.2-.1.2-.3.2-.4 0-.1 0-.3-.1-.4zm-3.4-1c0-.1-.1-.2-.3-.2s-.3.1-.3.2c0 .1.1.2.3.2s.3-.1.3-.2z" fill="#fff"/></svg>
+  </a>
+  <!-- JS: Navbar/scroll/back-to-top/lazyimages/contact, + asset helpers -->
+  <script>
+    // ==== LOGO, FAVICON placeholders (replace with your own for branding) ====
+    // base64 inline fallback for logo and favicon.
+    // You can upload your own images to assets/ to replace them.
+    const base64Logo = "iVBORw0KGgoAAAANSUhEUgAAADsAAAA7CAYAAACMXFCrAAAACXBIWXMAAAsTAAALEwEAmpwYAAABm0lEQVR4nO2bO07DMBBFv0LaCcDFyKDPAYM+89xFIiKKpUTPM1mSgLbuNw95ZiXUJvC0Ji0gswoSHxemb7SafP+j2pYaUQGU39evIGQKcK46fRcgCPaheMRXoI3RwAJRAAAEkF0AGYZqO9LbaRZiacqWvFavrm+DijvLuNmiB5O2+AVHevU38Aiv2VX8AtfQB+D3GQuz2/I6rTshbAdw5l9wFtxtqQCkH/B3AAyQKnGAQuCJRjNEhruHwLNQj4QVAFiF0IpQzChMHwqxatxGo4iD0mTYCtxoFZ2Xjq982EJOuWhJEhfK2xg4qW4rJ59gWkvv7wOKrUmITIKtXchgGPwUUPBZmL8a4ehWQBaJRqEvBKAK1A/Xd1AWhl4BCS/GZgGCYGZjPfUW43RbbjaDj0sigw6KYrKVGu32TT516FIns8gjuHT6U1b+y8qOvczcInIl5wsp6MoPogp1bz0hlaGZy1NOzuxuBQqGvINu7d1iQ0udT8e2HDWi2deRYAAAAASUVORK5CYII=";
+    const base64Favicon = "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABOElEQVR42qWSPUoDMRCGzyOGoYhOV5gYCiKLGGljoeQXrsGRd/ATgmwFFcF6YShrlYrlyVGvAYPndY6fHnfaTwwERf3wN3l3uYkzC8p+oxgmSpxhbeKj+MVQ2R0ufRmtEOSvK4Nf6ekbS1RqeSXNzQ5wlrZ8kMH8VIDU9mC8DuCLvB1ATQUI3Y3FZ5MJknwxze9y7YEIBE5SZr6PZX6YCogJAPEawKPBj6rXIKbiKYeQ8AHChc2vBj9T8JC4d0HZz/AI9zI8zlP0jF+U1+AfeBmQ1AqZPGR4AZqdvZfEmio58MFWWpgAdIbGAVKMFhvuk5DkPRAAAAAElFTkSuQmCC";
+    // If you upload your own logo/favicon to assets/logo.png or assets/favicon.png, it will be used automatically!
+    // Use the helper at end of this file to save the base64 images to your assets folder (if supported).
+
+    // ==== ASSET FALLBACK LOGIC ====
+    function ensureLocalAsset(imgEl, fallbackBase64, assetPath, alt) {
+      fetch(assetPath, {method:'HEAD'})
+        .then(res => {
+          if(!res.ok) throw 0; // Not found?
+          // File found! use normal src
+          imgEl.src = assetPath;
+        })
+        .catch(()=>{
+          imgEl.src = "data:image/png;base64," + fallbackBase64;
+        });
+      imgEl.onerror = () => { imgEl.src = "data:image/png;base64," + fallbackBase64; }
+      if(alt) imgEl.alt = alt;
+    }
+    // Logo images
+    ensureLocalAsset(document.getElementById('logo-img'), base64Logo, "assets/logo.png", "Graphic Design Studio Logo");
+    ensureLocalAsset(document.getElementById('footer-logo'), base64Logo, "assets/logo.png", "Studio Logo");
+
+    // Favicon logic
+    function ensureFavicon() {
+      var link = document.getElementById('favicon-link');
+      fetch("assets/favicon.png", {method:'HEAD'}).then(res=>{
+        if(!res.ok) throw 0; // Not found?
+        link.href = "data:image/png;base64," + base64Favicon;
+      }).catch(()=>{
+        link.href = "data:image/png;base64," + base64Favicon;
+      });
+    }
+    ensureFavicon();
+    // For non-supporting browsers, fallback is always base64.
+
+    // ==== Responsive Navbar Toggle ====
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      const active = navLinks.classList.toggle('show');
+      hamburger.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+    // Nav link highlight & smooth scroll
+    function updateNav() {
+      const links = navLinks.querySelectorAll('a');
+      let found = false;
+      if (window.scrollY<80) { links[0].classList.add('active'); return; }
+      document.querySelectorAll('section').forEach((section,i) => {
+        const rect = section.getBoundingClientRect();
+        if(rect.top <= 55 && rect.bottom > 80 && !found) {
+          links.forEach(a=>a.classList.remove('active'));
+          links[i]?.classList.add('active');
+          found=true;
+        }
+      });
+    }
+    window.addEventListener('scroll', updateNav);
+    window.addEventListener('resize', updateNav);
+    updateNav();
+
+    // Collapse menu on link click (mobile)
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        hamburger.setAttribute('aria-expanded','false');
+      });
+    });
+
+    // ==== Smooth Scroll for internal links ====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+      anchor.addEventListener('click', function(e){
+        let target = document.getElementById(this.getAttribute('href').replace('#',''));
+        if(target) {
+          e.preventDefault();
+          target.focus({preventScroll:true});
+          let y = target.getBoundingClientRect().top + window.scrollY - 62;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ==== Section Fade-in on Scroll (scroll animations) ====
+    function updateFadein() {
+      document.querySelectorAll('.fadein').forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 77) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', updateFadein);
+    window.addEventListener('resize', updateFadein);
+    window.onload = updateFadein;
+
+    // ==== Back-to-top Button ====
+    const backToTop = document.getElementById('back-to-top');
+    function showBackToTop() {
+      if(window.scrollY > 300) backToTop.style.display = 'flex';
+      else backToTop.style.display = 'none';
+    }
+    window.addEventListener('scroll', showBackToTop);
+    backToTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:"smooth" }));
+
+    // Footer "↑"
+    document.getElementById('bt-footer-top').onclick = e => { window.scrollTo({ top:0, behavior: 'smooth' }); e.preventDefault(); }
+
+    // ==== Current Year in Footer ====
+    document.getElementById('current-year').textContent = (new Date()).getFullYear();
+
+    // ==== Lazy image support ====
+    document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+      img.addEventListener("load",()=>{
+        img.classList.add('loaded');
+      });
+    });
+
+    // ==== Contact Form Validation & "auto fix" errors ====
+    // If errors are present, mark fields, focus, and guide fix.
+    const form = document.getElementById('contact-form');
+    const formStatus = document.getElementById('formStatus');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      formStatus.textContent = '';
+      let hasError = false, first = null;
+      // Validation
+      ['name','email','message'].forEach(id=>{
+        const f = document.getElementById(id);
+        f.style.borderColor = '#dfdaf7';
+        if(!f.value.trim() || (id === "email" && !/\S+@\S+\.\S+/.test(f.value.trim()))) {
+          if(!first) first = f;
+          hasError = true;
+          f.style.borderColor = '#ff47ae';
+        }
+      });
+      if(hasError) {
+        formStatus.textContent = "Please fill all fields correctly. Email must be valid.";
+        first.focus();
+        return;
+      }
+      // Normal: show 'sent' with simulated delay/demo.
+      formStatus.textContent = "Sending...";
+      setTimeout(()=>{
+        formStatus.textContent = "Thank you! Your message has been sent successfully.";
+        form.reset();
+      },1400);
+    });
+
+    // ==== Asset Folder Export Instructions ====
+    /*
+    =======================================
+
+    To use your own logo or favicon:
+      1. Place your logo.png (preferably PNG, 200x200px or similar) in:      assets/logo.png
+      2. Place your favicon.png (32x32 or 48x48 PNG, or use the generator) in: assets/favicon.png
+      3. If not present, the page uses an inline base64 fallback.
+
+    To export placeholder images to your assets folder:
+      - Click "Download Logo" and "Download Favicon" buttons below (see dev console for success/error if any).
+      - Files saved only if browser/environment supports local file writing (File System Access API or similar).
+
+    =======================================
+    */
+    // === Download helper for assets/logo.png and assets/favicon.png ===
+    function tryDownloadBase64ToFile(base64, filename) {
+      try {
+        const bin = Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+        const blob = new Blob([bin], {type:"image/png"});
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(()=>URL.revokeObjectURL(a.href),800);
+      } catch(e){
+        alert("Download not supported in this browser!");
+      }
+    }
+    // Add quick download buttons for asset export:
+    window.addEventListener("DOMContentLoaded",()=>{
+      if(window.location.protocol=="file:") {
+        const area = document.createElement('div');
+        area.style = "position:fixed;z-index:1200;left:1.6em;bottom:1.1em;font-size:1.01em;background:#fff9;padding:0.5em 1.1em;box-shadow:0 2px 14px -7px #8b56f2;width:auto;border-radius:1.1em;color:#7656e2;font-weight:600;";
+        area.innerHTML = 'Export assets: <button id="dlLogo" style="margin-right:.7em;">Download Logo</button> <button id="dlFav">Download Favicon</button>';
+        document.body.append(area);
+        document.getElementById('dlLogo').onclick =()=> tryDownloadBase64ToFile(base64Logo, 'logo.png');
+        document.getElementById('dlFav').onclick =()=> tryDownloadBase64ToFile(base64Favicon, 'favicon.png');
+      }
+    });
+  </script>
+</body>
+</html>
